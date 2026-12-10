@@ -13,13 +13,10 @@ if (!process.env.VERCEL) {
 const app = express();
 const startupErrors = {};
 
-const corsConfig = {
-  ['http://localhost:5173', 'https://houria-red.vercel.app'],
+app.use(cors({
+  origin: ['http://localhost:5173', 'https://houria-red.vercel.app'],
   credentials: true,
-}
-app.use(cors(corsConfig));
-
-
+}));
 // Middleware
 app.use(express.json());
 
