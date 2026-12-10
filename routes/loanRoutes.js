@@ -5,8 +5,17 @@ const crypto = require('crypto');
 const multer = require('multer');
 const c = require('../controllers/loanController');
 
-const dir = path.join(__dirname, '..', 'uploads', 'ids');
+const os = require('os'); // for vercel
+
+// const dir = path.join(__dirname, '..', 'uploads', 'ids');
+// fs.mkdirSync(dir, { recursive: true });
+
+// Vercel only allows writing to the temp folder
+const dir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'ids')
+  : path.join(__dirname, '..', 'uploads', 'ids');
 fs.mkdirSync(dir, { recursive: true });
+
 const types = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp' };
 
 const upload = multer({
