@@ -12,8 +12,8 @@ dotenv.config();
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
-if (process.env.NODE_ENV !== 'production') {
-  require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+if (process?.env?.NODE_ENV !== 'production') {
+  require('dns')?.setServers(['8.8.8.8', '1.1.1.1']);
 }
 
 // Connect to database
