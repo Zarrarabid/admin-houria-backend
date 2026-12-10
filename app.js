@@ -62,6 +62,16 @@ app.use(async (req, res, next) => {
   next();
 });
 
+app.get('/uploads/ids/:name', async (req, res, next) => {
+  try {
+    const photo = await require('./models/IdPhoto').findById(req.params.name);
+    if (!photo) return res.status(404).send('Photo not found');
+    res.type(photo.contentType).send(photo.data);
+  } catch (err) {
+    next(err);
+  }
+});
+
 // Routes (a broken file is reported instead of crashing the app)
 const load = (url, getRouter) => {
   try {
