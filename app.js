@@ -16,7 +16,7 @@ const startupErrors = {};
 // Middleware
 app.use(express.json());
 app.use(cors({
-  origin: ['http://localhost:5173', 'https://houria-red.vercel.app'],
+  origin: ['https://houria-red.vercel.app'],
   credentials: true,
 }));
 app.use('/public', express.static(path.join(__dirname, 'public')));
