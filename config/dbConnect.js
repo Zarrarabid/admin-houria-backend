@@ -1,17 +1,11 @@
-// config/db.js
 const mongoose = require('mongoose');
-require('dotenv').config();
 
 const connectDB = async () => {
-    try {
-        console.log("process",process.env.MONGO_URI)
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log('MongoDB Connected...');
-    } catch (err) {
-        console.error("errrr",err.message);
-        // Exit process with failure
-        process.exit(1);
-    }
+  const uri = process.env.MONGO_URI || process.env.MONGODB_URI;
+  if (!uri) throw new Error('Mongo URI is missing in environment variables');
+
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+  console.log('MongoDB connected');
 };
 
 module.exports = connectDB;
