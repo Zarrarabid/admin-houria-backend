@@ -13,15 +13,16 @@ if (!process.env.VERCEL) {
 const app = express();
 const startupErrors = {};
 
-// Middleware
-app.use(express.json());
 const corsConfig = {
-  origin: "https://houria-red.vercel.app",
-  // origin: "http://localhost:5173",
+  ['http://localhost:5173', 'https://houria-red.vercel.app'],
   credentials: true,
 }
-app.options("", cors(corsConfig));
 app.use(cors(corsConfig));
+
+
+// Middleware
+app.use(express.json());
+
 
 app.use('/public', express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
