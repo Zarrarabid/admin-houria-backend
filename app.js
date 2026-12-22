@@ -92,6 +92,8 @@ load('/api/items', () => require('./routes/itemRoutes'));
 load('/api/dashboard', () => require('./routes/dashboardRoutes'));
 load('/api/loans', () => require('./routes/loanRoutes'));
 
+app.use('/api/expenses', require('./routes/expenseRoutes'));
+
 // Error handler
 app.use((err, req, res, next) => {
   console.error(err);
